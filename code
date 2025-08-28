@@ -3,12 +3,6 @@ import sort
 import random
 
 def main():
-    with open('movies.csv', newline='\n', encoding='utf-8') as csvfile:
-        movie_reader = csv.DictReader(csvfile, delimiter=',')
-        for row in movie_reader:
-            print(row['genres'].split('|')[0], row['title'])
-
-if __name__ == '__main__':
     movies_by_genre = []
     with open('movies.csv', newline='', encoding='utf-8') as csvfile:
         movies_reader = csv.reader(csvfile, delimiter=',')
@@ -24,20 +18,16 @@ if __name__ == '__main__':
     if num_recs_input.isdigit() and 3 <= int(num_recs_input) <= 7:
         num_recs = int(num_recs_input)
     else:
-        num_recs = 3  # assume 3 if invalid input
+        num_recs = 3
 
-    # Select a random movie
     rand_index = random.randint(0, len(movies_by_genre) - 1)
     chosen_genre = movies_by_genre[rand_index][0]
 
-    # Filter movies to only those in the same genre
     same_genre_movies = [movie for movie in movies_by_genre if movie[0] == chosen_genre]
     genre_index = same_genre_movies.index(movies_by_genre[rand_index])
 
-    # Calculate start and end to get exactly num_recs movies
     half = num_recs // 2
     start = genre_index - half
-
     if start < 0:
         start = 0
     if start + num_recs > len(same_genre_movies):
@@ -53,3 +43,21 @@ if __name__ == '__main__':
 
 if __name__ == "__main__":
     main()
+
+
+
+
+WHAT WAS RETURNED 
+
+C:\Users\superuser\PycharmProjects\PythonProject\DM-BSSD5410-2.1\.venv\Scripts\python.exe C:\Users\superuser\PycharmProjects\PythonProject\DM-BSSD5410-2.1\.venv\Lib\site-packages\_virtualenv.py 
+Would you like to sort the movies (y/n)? y
+How many movie recommendations do you want? (3-7): 3
+
+Random index chosen: 8638 (genre: Drama)
+Showing 3 recommendation(s) in that genre:
+
+('Drama', 'The Fool (2014)')
+('Drama', 'The Founder (2016)')
+('Drama', 'The Fundamentals of Caring (2016)')
+
+Process finished with exit code 0
